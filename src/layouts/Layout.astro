@@ -1,13 +1,13 @@
 ---
-// Self-hosted JetBrains Mono (bundled from @fontsource, served from our origin):
-// loading it from fonts.googleapis.com sent every visitor's IP to Google, which
-// German courts have held to need consent (LG München I, 3 O 17493/20). Keep it local.
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/jetbrains-mono/700.css';
-import '@fontsource/jetbrains-mono/400-italic.css';
+// Serve the type families from the site's own origin.
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/global.css';
-import { PERSON_DESCRIPTION } from '../lib/site';
+import { AUTHOR, PERSON_DESCRIPTION } from '../lib/site';
+import Icon from '../components/Icon.astro';
 
 export interface Props {
   title: string;
@@ -21,7 +21,6 @@ export interface Props {
   /** Site-relative path of this page's markdown twin, for agents (rel=alternate). */
   markdownPath?: string;
   tags?: string[];
-  navAccent?: 'contact' | 'writing' | 'projects';
   noindex?: boolean;
 }
 
@@ -36,7 +35,6 @@ const {
   modifiedTime,
   markdownPath,
   tags = [],
-  navAccent = 'contact',
   noindex = false,
 } = Astro.props;
 
@@ -50,16 +48,15 @@ const personSchema = {
   '@id': 'https://mabdelsamei.com/#person',
   name: 'Mohamed Abdelsamei',
   url: 'https://mabdelsamei.com/',
-  image: 'https://mabdelsamei.com/og-image.png',
+  image: 'https://mabdelsamei.com/og-image.jpg',
   jobTitle: 'Senior Backend Engineer',
   description: PERSON_DESCRIPTION,
   address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
   knowsAbout: [
     'Digital Identity', 'Verifiable Credentials', 'OID4VP', 'OID4VCI', 'Self-Sovereign Identity',
-    'AI Agent Identity', 'Agent Sandboxing', 'TypeScript', 'Node.js', 'Dart', 'Rust',
+    'Agentic AI', 'AI Agents', 'AI Agent Identity', 'Agent Sandboxing', 'TypeScript', 'Node.js', 'Dart', 'Rust',
     'AWS', 'AWS Lambda', 'Serverless', 'DynamoDB', 'Terraform',
   ],
-  worksFor: { '@type': 'Organization', name: 'Affinidi' },
   sameAs: [
     'https://github.com/mohamed-abdelsamei',
     'https://www.linkedin.com/in/mohamed-abdelsamei/',
@@ -157,18 +154,9 @@ const blogPostingSchema =
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon_32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/favicon_180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0b0d0c" />
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abdelsamei" href="/blog/rss.xml" />
-    <script is:inline>
-      // Apply saved theme before first paint to avoid a flash
-      (function () {
-        try {
-          if (localStorage.getItem('ma-theme') === 'light') {
-            document.documentElement.dataset.theme = 'light';
-          }
-        } catch (e) { /* storage unavailable — stay dark */ }
-      })();
-    </script>
     {/* Cookieless pageview analytics. Double-gated: PROD keeps it out of `astro dev`,
         data-domains keeps a local `dist/` preview from polluting real stats. */}
     {import.meta.env.PROD && (
@@ -184,62 +172,38 @@ const blogPostingSchema =
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="nav" aria-label="Site">
-      <a href="/#top" class="logo" aria-label="Mohamed Abdelsamei home">ma<span class="logo-block" aria-hidden="true"></span></a>
-      <div class="nav-links">
-        <a href="/#projects" class={navAccent === 'projects' ? 'accent' : undefined}>projects</a>
-        <a href="/blog/" class={navAccent === 'writing' ? 'accent' : undefined}>writing</a>
-        <a href="/#work">about</a>
-        <a href="/#contact" class={navAccent === 'contact' ? 'accent' : undefined}>contact</a>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to light theme">
-          <span class="theme-dot theme-dot--active" id="theme-dot-dark" aria-hidden="true"></span>
-          <span class="theme-dot" id="theme-dot-light" aria-hidden="true"></span>
-        </button>
-      </div>
-    </nav>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Site">
+        <a href="/" class="logo" aria-label={`${AUTHOR} home`}>
+          <span aria-hidden="true">ma<span class="logo-cursor">_</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="/projects/" aria-current={Astro.url.pathname === '/projects/' ? 'page' : Astro.url.pathname.startsWith('/projects/') ? 'location' : undefined}>work</a>
+          <a href="/blog/" aria-current={Astro.url.pathname === '/blog/' ? 'page' : Astro.url.pathname.startsWith('/blog/') ? 'location' : undefined}>writing</a>
+          <a href="/#work">about</a>
+          <a href="/#contact">contact</a>
+        </div>
+      </nav>
+    </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
-    <footer>
-      <span>&copy; 2026 Mohamed Abdelsamei &middot; cookieless analytics, no personal data retained</span>
-      <span class="logo logo--sm">ma<span class="logo-block" aria-hidden="true"></span></span>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div>
+          <p>&copy; 2026 {AUTHOR.toLowerCase()}</p>
+          <p class="footer-note">Cookieless analytics, no personal data retained</p>
+        </div>
+        <ul class="social" role="list">
+          <li><a href="https://github.com/mohamed-abdelsamei" target="_blank" rel="me noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a></li>
+          <li><a href="https://www.linkedin.com/in/mohamed-abdelsamei/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a></li>
+          <li><a href="/blog/rss.xml" aria-label="RSS feed"><Icon name="rss" /></a></li>
+        </ul>
+      </div>
     </footer>
 
-    <script is:inline>
-      // Theme toggle, persisted across visits
-      const btn = document.getElementById('theme-btn');
-      const root = document.documentElement;
-      const dotDark = document.getElementById('theme-dot-dark');
-      const dotLight = document.getElementById('theme-dot-light');
-      const sync = () => {
-        const isLight = root.dataset.theme === 'light';
-        dotDark.classList.toggle('theme-dot--active', !isLight);
-        dotLight.classList.toggle('theme-dot--active', isLight);
-        btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-        // Keep mobile browser chrome matched to the page background
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#fafaf7' : '#0b0d0c');
-      };
-      btn.addEventListener('click', () => {
-        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-        if (next === 'light') { root.dataset.theme = 'light'; }
-        else { delete root.dataset.theme; }
-        try { localStorage.setItem('ma-theme', next); } catch (e) { /* ignore */ }
-        sync();
-      });
-      sync();
-
-      // Track wrapped navigation and zoom instead of assuming a fixed height.
-      const nav = document.querySelector('.nav');
-      if (nav && typeof ResizeObserver !== 'undefined') {
-        const updateAnchorOffset = () => {
-          root.style.setProperty('--anchor-offset', `${Math.ceil(nav.getBoundingClientRect().height) + 16}px`);
-        };
-        updateAnchorOffset();
-        new ResizeObserver(updateAnchorOffset).observe(nav);
-      }
-    </script>
 
     <slot name="scripts" />
   </body>

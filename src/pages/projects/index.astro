@@ -1,7 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import '../../styles/blog.css';
+import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import Icon from '../../components/Icon.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const title = 'Projects: Open Source & Engineering Case Studies — Mohamed Abdelsamei';
@@ -30,22 +31,21 @@ const structuredData = [
   },
 ];
 ---
-<Layout title={title} description={description} structuredData={structuredData} navAccent="projects">
-  <header class="hero blog-hero">
-    <p class="hero-eyebrow"><span class="accent" aria-hidden="true">//</span> PROJECTS</p>
-    <h1 class="blog-title">Things I&rsquo;ve built.</h1>
-    <p class="hero-intro">Useful tools, from the desktop to the infrastructure underneath it. Each case study covers the problem, the design decisions, and how to use it.</p>
+<Layout title={title} description={description} structuredData={structuredData} imageAlt="ma_ card: Mohamed Abdelsamei, identity and backend infrastructure">
+  <header class="page-intro shell">
+    <p class="prompt"><span aria-hidden="true">$ </span>ls ~/projects</p>
+    <h1>Projects</h1>
+    <div class="page-intro-row">
+      <p>Open-source tools and the engineering decisions behind them.</p>
+      <a href="https://github.com/mohamed-abdelsamei" class="btn" target="_blank" rel="noopener noreferrer"><Icon name="github" /> github profile</a>
+    </div>
   </header>
-  <section class="sec writing-archive" aria-label="All projects">
-    <div class="archive-heading"><h2 class="section-index">ALL PROJECTS <span class="term-mut">/ {projects.length}</span></h2><a href="https://github.com/mohamed-abdelsamei" class="quiet-link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a></div>
-    <div class="journal-list">
-      {projects.map((project) => (
-        <article class="journal-entry">
-          <span class="journal-tags journal-tags--lead">{project.data.category}</span>
-          <div><h3><a href={`/projects/${project.id}/`}>{project.data.title}<span aria-hidden="true">&nearr;</span></a></h3><p>{project.data.summary}</p></div>
-          <span class="journal-tags">{project.data.languages}</span>
-        </article>
-      ))}
+  <section class="archive" aria-labelledby="projects-title">
+    <div class="shell">
+      <h2 id="projects-title" class="sec-hdr"><span aria-hidden="true">## </span>case_studies ({projects.length})</h2>
+      {projects.length > 0
+        ? <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+        : <p>No projects yet.</p>}
     </div>
   </section>
 </Layout>

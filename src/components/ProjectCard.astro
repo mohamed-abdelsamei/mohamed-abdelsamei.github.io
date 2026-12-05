@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+---
+<article class="card project-card">
+  <div class="project-copy">
+    <p class="anno">// {data.category.toLowerCase()}</p>
+    <h3>{data.cardTitle}</h3>
+    <p>{data.summary}</p>
+    <p class="card-meta">{data.stack}</p>
+    <div class="actions">
+      <a class="btn btn--primary" href={`/projects/${project.id}/`}>read case_study <Icon name="arrow-right" /></a>
+      <a class="btn" href={data.repository} target="_blank" rel="noopener noreferrer"><Icon name="github" /> source</a>
+    </div>
+  </div>
+  <div class="project-media">
+    <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-name">{project.id}</span></div>
+    <div class="term-body"><img src={data.image} alt={data.imageAlt} width={data.imageWidth} height={data.imageHeight} loading="lazy" /></div>
+  </div>
+</article>

@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import ContentsHighlight from '../components/ContentsHighlight.astro';
 import '../styles/blog.css';
 
 interface Props {
@@ -29,7 +30,6 @@ const pageTitle = `${title} — Mohamed Abdelsamei`;
   markdownPath={markdownPath}
   structuredData={structuredData}
   tags={tags}
-  navAccent="writing"
 >
   <slot />
 
@@ -44,6 +44,11 @@ const pageTitle = `${title} — Mohamed Abdelsamei`;
 
         const bar = document.createElement('div');
         bar.className = 'code-card-bar';
+
+        const dots = document.createElement('span');
+        dots.className = 'term-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        dots.innerHTML = '<i></i><i></i><i></i>';
 
         const name = document.createElement('span');
         name.className = 'code-card-name';
@@ -64,7 +69,10 @@ const pageTitle = `${title} — Mohamed Abdelsamei`;
           } catch (e) { /* clipboard unavailable */ }
         });
 
-        bar.append(name, copyBtn);
+        const label = document.createElement('span');
+        label.className = 'code-card-label';
+        label.append(dots, name);
+        bar.append(label, copyBtn);
         pre.replaceWith(card);
         card.append(bar, pre);
       });
@@ -96,5 +104,7 @@ const pageTitle = `${title} — Mohamed Abdelsamei`;
         });
       });
     </script>
+
+    <ContentsHighlight />
   </Fragment>
 </Layout>

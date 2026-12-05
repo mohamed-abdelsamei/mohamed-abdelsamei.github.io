@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, heroImage, heroAlt, pubDate, tags, draft } = post.data;
+const formattedDate = pubDate.toISOString().slice(0, 10);
+const wordCount = post.body ? post.body.trim().split(/\s+/).length : 0;
+const readMinutes = Math.max(1, Math.round(wordCount / 200));
+---
+<article class="card writing-card">
+  {heroImage && <img class="writing-image" src={heroImage} alt={heroAlt ?? ''} width="1440" height="480" loading="lazy" />}
+  <div class="writing-copy">
+    <p class="card-meta">
+      <time datetime={pubDate.toISOString()}><Icon name="calendar" size={14} />{formattedDate}</time>{' '}
+      <span><Icon name="clock" size={14} />{readMinutes} min</span>{' '}
+      {draft && <span>draft</span>}
+    </p>
+    <h3><a class="stretched" href={`/blog/${post.id}/`}>{title}</a></h3>
+    <p>{description}</p>
+    {tags.length > 0 && <ul class="card-tags" role="list" aria-label="Tags">{tags.slice(0, 3).map((tag) => <li>{tag}</li>)}</ul>}
+    <p class="read" aria-hidden="true">cat article.md <Icon name="arrow-right" size={14} /></p>
+  </div>
+</article>

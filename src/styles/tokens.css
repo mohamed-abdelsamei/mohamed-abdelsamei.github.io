@@ -1,53 +1,57 @@
-/* Global design tokens. Components consume these; project content never defines styles. */
+/* One theme: ma_ Systems Mono (ink + phosphor), with white "paper" for long-form reading.
+   Social-card generation also reads this file. */
 :root {
   color-scheme: dark;
+
+  /* Ink surfaces */
   --bg: #0b0d0c;
-  --card: #121613;
-  --hair: #252c27;
-  --hair2: #39433c;
+  --card: #101413;
+  --tint: #0e1110;
+  --hair: #1e2421;
+  --hair2: #2e3632;
+
+  /* Text on ink */
   --head: #eef2ee;
   --body: #c6cec9;
-  --dim: #b0bab3;
-  --mut: #9ba79e;
-  --navbg: rgba(11,13,12,.94);
+  --dim: #949e97;
+  --mut: #858f88;
+
+  /* Accent: punctuation, never body copy. Text on a phosphor fill is always ink. */
   --accent: #4ade8f;
-  --ink: #0b0d0c;
-  --on-accent: var(--ink);
-  --anchor-offset: 108px;
-  --sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  --accent-ink: #0b0d0c;
+  --accent-soft: #12261b;
+
+  /* Paper: the reading surface for articles and case studies */
+  --paper: #fafaf7;
+  --paper-ink: #101310;
+  --paper-text: #2b312c;
+  --paper-dim: #4d564f;
+  --paper-link: #0b7a48;
+  --paper-hair: #e6e6df;
+  --paper-tint: #f1f1ec;
+
+  /* Type */
+  --display: 'Space Grotesk Variable', 'Instrument Sans Variable', sans-serif;
+  --sans: 'Instrument Sans Variable', 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  --page-width: 1240px;
-  --gutter: clamp(22px, 5vw, 80px);
+  --text-body: 1.125rem;
+
+  /* Layout */
+  --page-width: 1120px;
+  --reading-width: 760px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-y: clamp(48px, 6vw, 80px);
+  --header-h: 60px;
+  --anchor-offset: calc(var(--header-h) + 16px);
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .6, .2, 1);
+  --dur: .25s;
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 80px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --text-label: .75rem;
-  --text-body: 1.125rem;
-  --text-small: 1rem;
-  --leading-body: 1.8;
-  --reading-width: 760px;
-  --media-surface: #dcdde8;
-  --media-ink: #0b0d0c;
-}
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: #fafaf7;
-  --card: #f0f1eb;
-  --hair: #dfe2d9;
-  --hair2: #bfc5b9;
-  --head: #172219;
-  --body: #344238;
-  --dim: #4b5c50;
-  --mut: #58685d;
-  --navbg: rgba(250,250,247,.94);
-  --accent: #0b7a48;
-  --on-accent: #fafaf7;
 }
