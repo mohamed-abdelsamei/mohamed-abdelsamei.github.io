@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+---
+<article class="project-card">
+  <div class="project-copy">
+    <p class="eyebrow studio-label">{data.category}</p>
+    <h3>{data.cardTitle}</h3>
+    <p>{data.summary}</p>
+    <p class="card-meta">{data.stack}</p>
+    <div class="actions">
+      <a class="text-link" href={`/projects/${project.id}/`}>Read case study <span aria-hidden="true">&nearr;</span></a>
+      <a class="quiet-link" href={data.repository} target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">&nearr;</span></a>
+    </div>
+  </div>
+  <div class="project-media">
+    <img src={data.image} alt={data.imageAlt} width={data.imageWidth} height={data.imageHeight} loading="lazy" />
+  </div>
+</article>

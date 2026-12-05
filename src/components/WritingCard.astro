@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, heroImage, heroAlt, pubDate, tags, draft } = post.data;
+const formattedDate = pubDate.toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+---
+<article class="writing-card">
+  {heroImage && <img class="writing-image" src={heroImage} alt={heroAlt ?? ''} width="1440" height="480" loading="lazy" />}
+  <div class="writing-copy">
+    <p class="card-meta">
+      <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+      {tags.length > 0 && <span>{tags.slice(0, 2).join(' / ')}</span>}
+      {draft && <span>Draft</span>}
+    </p>
+    <h3><a href={`/blog/${post.id}/`}>{title} <span aria-hidden="true">&nearr;</span></a></h3>
+    <p>{description}</p>
+  </div>
+</article>

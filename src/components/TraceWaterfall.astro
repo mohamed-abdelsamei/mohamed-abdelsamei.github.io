@@ -1,0 +1,28 @@
+---
+const spans = [
+  { label: 'Lambda invocation', start: 0, width: 100 },
+  { label: 'Handler', start: 3, width: 94 },
+  { label: 'Validation', start: 5, width: 7 },
+  { label: 'HTTP request', start: 14, width: 59, highlight: true },
+  { label: 'DynamoDB write', start: 75, width: 18 },
+];
+---
+<figure class="trace">
+  <figcaption class="trace-caption studio-label">
+    Illustrative Lambda trace
+    <span class="visually-hidden">
+      The handler runs for most of the invocation. It validates input, makes an HTTP request,
+      then writes to DynamoDB. In this example, the HTTP request is the longest of those three steps.
+    </span>
+  </figcaption>
+  <ol class="trace-spans" role="list">
+    {spans.map(({ label, start, width, highlight }, i) => (
+      <li class:list={['trace-span', { 'trace-span--child': i > 1 }]}>
+        <span class="trace-label">{label}</span>
+        <span class="trace-track" aria-hidden="true">
+          <span class:list={['trace-bar', { 'trace-bar--highlight': highlight }]} style={`--span-start: ${start}%; --span-width: ${width}%;`}></span>
+        </span>
+      </li>
+    ))}
+  </ol>
+</figure>
