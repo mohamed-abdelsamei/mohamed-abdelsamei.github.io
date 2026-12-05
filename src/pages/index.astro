@@ -19,12 +19,22 @@ const expertise = [
   { tag: 'infrastructure', title: 'Infrastructure & reliability', description: 'Cloud-native services on AWS, distributed systems, observability, and safe execution environments for agents.' },
   { tag: 'technical_leadership', title: 'Technical leadership', description: 'System design across product, infrastructure, and security, and mentoring engineers to own architecture as well as implementation.' },
 ];
+const profilePage = [{
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': 'https://mabdelsamei.com/#profile',
+  url: 'https://mabdelsamei.com/',
+  mainEntity: { '@id': 'https://mabdelsamei.com/#person' },
+  isPartOf: { '@id': 'https://mabdelsamei.com/#website' },
+}];
 const stack = ['TypeScript', 'Node.js', 'Dart', 'AWS', 'CDK', 'DynamoDB', 'Docker', 'OAuth 2.0', 'OIDC'];
 ---
 
 <Layout
-  title="Mohamed Abdelsamei — Backend Engineer, AWS & Identity Infrastructure"
-  description="Mohamed Abdelsamei builds backend software: identity infrastructure for people and AI agents, and developer tools for running and debugging AWS services."
+  title="Mohamed Abdelsamei — Backend Engineer: Identity, Agentic AI & AWS"
+  description="Mohamed Abdelsamei builds backend software for identity and agentic AI: infrastructure people and AI agents can trust, and developer tools for AWS services."
+  imageAlt="ma_ card: Mohamed Abdelsamei, identity and backend infrastructure"
+  structuredData={profilePage}
   ogType="profile"
 >
   <header class="hero shell" id="top">
@@ -34,7 +44,7 @@ const stack = ['TypeScript', 'Node.js', 'Dart', 'AWS', 'CDK', 'DynamoDB', 'Docke
         <img class="avatar" src="/og-image.jpg" alt="Portrait of Mohamed Abdelsamei" width="460" height="460" />
         <h1>{AUTHOR}</h1>
       </div>
-      <p class="kicker">Backend engineer &middot; Identity systems &middot; AWS</p>
+      <p class="kicker">Backend engineer &middot; Identity systems &middot; Agentic AI &middot; AWS</p>
       <p class="hero-bio">I build identity systems for people and AI agents, and developer tools for running and debugging software on AWS.</p>
       <div class="actions">
         <a class="btn btn--primary" href="#projects">./see_work <Icon name="arrow-right" /></a>

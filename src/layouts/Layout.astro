@@ -48,13 +48,13 @@ const personSchema = {
   '@id': 'https://mabdelsamei.com/#person',
   name: 'Mohamed Abdelsamei',
   url: 'https://mabdelsamei.com/',
-  image: 'https://mabdelsamei.com/og-image.png',
+  image: 'https://mabdelsamei.com/og-image.jpg',
   jobTitle: 'Senior Backend Engineer',
   description: PERSON_DESCRIPTION,
   address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
   knowsAbout: [
     'Digital Identity', 'Verifiable Credentials', 'OID4VP', 'OID4VCI', 'Self-Sovereign Identity',
-    'AI Agent Identity', 'Agent Sandboxing', 'TypeScript', 'Node.js', 'Dart', 'Rust',
+    'Agentic AI', 'AI Agents', 'AI Agent Identity', 'Agent Sandboxing', 'TypeScript', 'Node.js', 'Dart', 'Rust',
     'AWS', 'AWS Lambda', 'Serverless', 'DynamoDB', 'Terraform',
   ],
   sameAs: [
@@ -154,6 +154,7 @@ const blogPostingSchema =
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon_32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/favicon_180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0b0d0c" />
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abdelsamei" href="/blog/rss.xml" />
     {/* Cookieless pageview analytics. Double-gated: PROD keeps it out of `astro dev`,
