@@ -1,25 +1,19 @@
 /* Shared palette, type and spacing. Social-card generation also reads this file. */
 :root {
   color-scheme: light;
-  --bg: #fffaf3;
-  --card: #fffefd;
-  --hair: #e6d9cd;
-  --hair2: #9a8175;
-  --head: #14283b;
-  --body: #2f3c48;
-  --dim: #4a535b;
-  --mut: #66564f;
-  --accent: #9e381b;
+  --bg: #fcfbf8;
+  --card: #fff;
+  --hair: #dcdee5;
+  --hair2: #82899a;
+  --head: #182034;
+  --body: #283247;
+  --dim: #444e62;
+  --mut: #576072;
+  --accent: #2046bf;
   --on-accent: #fff;
-  --tint: #f8efe4;
-  --feature-bg: #ffebd9;
-  --feature-line: #c28a69;
-
-  --ink: #10243a;
-  --paper: #fffaf3;
-  --signal: #ff6b35;
-  --trace-bg: #ffddc6;
-  --trace-highlight: #9e381b;
+  --tint: #f5f4f0;
+  --feature-bg: #f2f5fc;
+  --feature-line: #c8d1e4;
   --display: 'Space Grotesk Variable', 'Instrument Sans Variable', sans-serif;
   --sans: 'Instrument Sans Variable', 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
@@ -39,17 +33,17 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #101e2a;
-  --card: #172936;
-  --hair: #3a5262;
-  --hair2: #8096a3;
-  --head: #eef6f8;
-  --body: #d7e5e9;
-  --dim: #c1d4db;
-  --mut: #acbfca;
-  --accent: #ffad90;
-  --on-accent: #10243a;
-  --tint: #203645;
-  --feature-bg: #302921;
-  --feature-line: #9c795f;
+  --bg: #111827;
+  --card: #1b2537;
+  --hair: #34425a;
+  --hair2: #7d8ca6;
+  --head: #f0f3fa;
+  --body: #dbe2ef;
+  --dim: #c4cfe2;
+  --mut: #acbbd3;
+  --accent: #a9bdff;
+  --on-accent: #172344;
+  --tint: #162033;
+  --feature-bg: #16233c;
+  --feature-line: #475a80;
 }

@@ -1,10 +1,10 @@
 /* Astro's CSS-variable Shiki theme. */
 :root {
-  --code-bg: #e3eef1;
-  --tok-k: #9c341b;
-  --tok-s: #285d56;
-  --tok-c: #426170;
-  --tok-f: #255975;
+  --code-bg: #eff2f8;
+  --tok-k: var(--accent);
+  --tok-s: #28604d;
+  --tok-c: #525e78;
+  --tok-f: #633c85;
   --astro-code-foreground: var(--body);
   --astro-code-background: var(--code-bg);
   --astro-code-token-constant: var(--tok-s);
@@ -17,12 +17,11 @@
   --astro-code-token-punctuation: var(--body);
   --astro-code-token-link: var(--tok-f);
 }
-[data-theme='dark'] {
-  --code-bg: #152733;
-  --tok-k: #ffad90;
-  --tok-s: #f0cf91;
-  --tok-c: #adc1cb;
-  --tok-f: #a6d9fc;
+:root[data-theme='dark'] {
+  --code-bg: #1b2537;
+  --tok-s: #98d7b8;
+  --tok-c: #a4b2cc;
+  --tok-f: #debbfa;
 }
 
 .post-header { background: var(--tint); padding-block: clamp(24px, 5vw, 62px); border-bottom: 1px solid var(--hair); }
@@ -32,7 +31,7 @@
 .post-heading h1 {
   margin-block: 20px 16px;
   font: 700 clamp(2.3rem, 6vw, 5.2rem)/1.01 var(--display);
-  letter-spacing: -.068em;
+  letter-spacing: -.05em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
