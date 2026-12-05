@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import TraceWaterfall from '../components/TraceWaterfall.astro';
+import WritingCard from '../components/WritingCard.astro';
+import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { AUTHOR } from '../lib/site';
 
@@ -9,26 +11,13 @@ const [entries, projects] = await Promise.all([
   getCollection('projects'),
 ]);
 const featuredProject = projects.find(({ id }) => id === 'aws-xray-sdk');
-const selectedNotes = [
-  {
-    id: 'dart-on-aws-lambda',
-    topic: 'Deployment',
-    summary: 'Without a managed Dart runtime on Lambda, I compiled the handler and shipped it in a Docker image. That let CDK build, publish, and deploy the image without a separate cross-compilation step.',
-  },
-  {
-    id: 'xray-tracing-dart-on-lambda',
-    topic: 'Debugging',
-    summary: 'I traced a split invocation back to two different trace IDs. The guide shows how to spot that failure and capture the ID from the Runtime API response instead.',
-  },
-].flatMap(({ id, topic, summary }) => {
-  const post = entries.find((entry) => entry.id === id);
-  return post ? [{ post, topic, summary }] : [];
-});
+const posts = [...entries].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const latestPost = posts[0];
 
 const expertise = [
-  { title: 'Identity & delegation', description: 'Verifiable credentials, OID4VP, OID4VCI, and delegation models that let agents act on someone’s behalf.' },
-  { title: 'Infrastructure & reliability', description: 'Cloud-native services on AWS, distributed systems, observability, and safe execution environments for agents.' },
-  { title: 'Technical leadership', description: 'System design across product, infrastructure, and security, and mentoring engineers to own architecture as well as implementation.' },
+  { tag: 'identity_and_delegation', title: 'Identity & delegation', description: 'Verifiable credentials, OID4VP, OID4VCI, and delegation models that let agents act on someone’s behalf.' },
+  { tag: 'infrastructure', title: 'Infrastructure & reliability', description: 'Cloud-native services on AWS, distributed systems, observability, and safe execution environments for agents.' },
+  { tag: 'technical_leadership', title: 'Technical leadership', description: 'System design across product, infrastructure, and security, and mentoring engineers to own architecture as well as implementation.' },
 ];
 const stack = ['TypeScript', 'Node.js', 'Dart', 'AWS', 'CDK', 'DynamoDB', 'Docker', 'OAuth 2.0', 'OIDC'];
 ---
@@ -38,97 +27,131 @@ const stack = ['TypeScript', 'Node.js', 'Dart', 'AWS', 'CDK', 'DynamoDB', 'Docke
   description="Mohamed Abdelsamei builds backend software: identity infrastructure for people and AI agents, and developer tools for running and debugging AWS services."
   ogType="profile"
 >
-  <div class="shell home-opening" id="top">
-    <header class="home-intro">
-      <div class="home-identity">
+  <header class="hero shell" id="top">
+    <div class="hero-copy">
+      <p class="prompt"><span aria-hidden="true">$ </span>whoami</p>
+      <div class="hero-id">
+        <img class="avatar" src="/og-image.jpg" alt="Portrait of Mohamed Abdelsamei" width="460" height="460" />
         <h1>{AUTHOR}</h1>
-        <p class="home-bio">I build identity systems for people and AI agents, and developer tools for running and debugging software on AWS.</p>
-        <div class="actions home-actions">
-          <a class="btn btn--primary" href="#projects">Explore my work <span aria-hidden="true">&darr;</span></a>
-          <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
-        </div>
       </div>
-      <img class="home-portrait" src="/og-image.jpg" alt="Portrait of Mohamed Abdelsamei" width="460" height="460" />
-    </header>
-
-    {featuredProject && (
-      <section class="feature" id="projects" aria-labelledby="feature-title">
-        <span id="open-source" class="legacy-anchor"></span>
-        <div class="feature-copy">
-          <p class="eyebrow studio-label">Featured project / Open source</p>
-          <h2 id="feature-title">{featuredProject.data.cardTitle.replace('X-Ray', 'X\u2011Ray')}</h2>
-          <p class="feature-summary">Lambda reports the total duration, not which call was slow. I built a Dart SDK that shows the handler and its downstream calls in one trace.</p>
-          <div class="feature-actions">
-            <a class="btn" href={`/projects/${featuredProject.id}/`}>Case study <span aria-hidden="true">&rarr;</span></a>
-            <a class="text-link" href="https://pub.dev/packages/aws_xray_sdk" target="_blank" rel="noopener noreferrer">pub.dev package <span aria-hidden="true">&nearr;</span></a>
-          </div>
-        </div>
-        <TraceWaterfall />
-        <div class="feature-decision">
-          <h3 class="eyebrow studio-label">The design decision</h3>
-          <p><strong>Extend Lambda’s trace instead of starting another one.</strong> The SDK reads the trace ID from each Runtime API response and attaches the handler’s work to the segment Lambda already created.</p>
-        </div>
-      </section>
-    )}
-  </div>
-
-  <section class="shell home-section" id="index" aria-labelledby="index-title">
-    <span id="writing" class="legacy-anchor"></span>
-    {!featuredProject && <><span id="projects" class="legacy-anchor"></span><span id="open-source" class="legacy-anchor"></span></>}
-    <div class="section-heading"><h2 id="index-title">Engineering notes</h2></div>
-    {selectedNotes.length > 0 && <div class="studio-notes">
-      {selectedNotes.map(({ post, topic, summary }) => (
-        <article class="studio-note">
-          <p class="eyebrow studio-label">{topic}</p>
-          <div>
-            <h3><a href={`/blog/${post.id}/`}>{post.data.title} <span aria-hidden="true">&rarr;</span></a></h3>
-            <p>{summary}</p>
-          </div>
-        </article>
-      ))}
-    </div>}
-    <div class="actions studio-links">
-      <a class="quiet-link" href="/projects/">Project archive <span aria-hidden="true">&rarr;</span></a>
-      <a class="quiet-link" href="/blog/">Writing archive <span aria-hidden="true">&rarr;</span></a>
-      <a class="quiet-link" href="/blog/rss.xml">RSS feed <span aria-hidden="true">&nearr;</span></a>
+      <p class="kicker">Backend engineer &middot; Identity systems &middot; AWS</p>
+      <p class="hero-bio">I build identity systems for people and AI agents, and developer tools for running and debugging software on AWS.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#projects">./see_work <Icon name="arrow-right" /></a>
+        <a class="btn" href="#contact">./get_in_touch <Icon name="arrow-right" /></a>
+      </div>
+      <ul class="social" role="list">
+        <li><a href="https://github.com/mohamed-abdelsamei" target="_blank" rel="me noopener noreferrer" aria-label="GitHub"><Icon name="github" size={18} /></a></li>
+        <li><a href="https://www.linkedin.com/in/mohamed-abdelsamei/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a></li>
+        <li><a href="mailto:mohamed@mabdelsamei.com" aria-label="Email"><Icon name="mail" size={18} /></a></li>
+        <li><a href="/blog/rss.xml" aria-label="RSS feed"><Icon name="rss" size={18} /></a></li>
+      </ul>
     </div>
-  </section>
 
-  <section class="about-band" id="work" aria-labelledby="about-title">
-    <div class="shell home-section">
-      <div class="about-intro">
-        <div>
-          <p class="eyebrow studio-label">About me</p>
-          <h2 id="about-title">What happens after launch matters.</h2>
-        </div>
+    <aside class="card now" aria-label="What I’m working on now">
+      <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-name">~/now.txt</span></div>
+      <div class="term-body">
+        <p class="prompt"><span aria-hidden="true">$ </span>cat now.txt</p>
+        <dl>
+          <div><dt>focus</dt><dd>identity for people and AI agents</dd></div>
+          {featuredProject && <div><dt>shipped</dt><dd><a href={`/projects/${featuredProject.id}/`}>aws_xray_sdk</a> on <a href="https://pub.dev/packages/aws_xray_sdk" target="_blank" rel="noopener noreferrer">pub.dev</a></dd></div>}
+          {latestPost && <div><dt>writing</dt><dd><a href={`/blog/${latestPost.id}/`}>{latestPost.data.title}</a></dd></div>}
+          <div><dt>stack</dt><dd>TypeScript, Dart, AWS CDK</dd></div>
+        </dl>
+        <p class="cursor-line" aria-hidden="true">$ <span class="cursor"></span></p>
+      </div>
+    </aside>
+  </header>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="shell">
+      <p class="sec-hdr"><span aria-hidden="true">## </span>what_i_do</p>
+      <div class="sec-head">
+        <h2 id="work-title">What happens after launch matters.</h2>
         <div>
           <p>Ten years in backend engineering have taught me to look past the happy path. I want to know who can act on someone’s behalf, how I’d debug a failed request, and what the next engineer will need to understand the system.</p>
-          <a href="https://www.linkedin.com/in/mohamed-abdelsamei/" class="text-link" target="_blank" rel="me noopener noreferrer">Experience on LinkedIn <span aria-hidden="true">&nearr;</span></a>
+          <a href="https://www.linkedin.com/in/mohamed-abdelsamei/" class="text-link" target="_blank" rel="me noopener noreferrer">open linkedin <Icon name="arrow-up-right" size={14} /></a>
         </div>
       </div>
-      <dl class="expertise-list">
-        {expertise.map(({ title, description }) => (
-          <div><dt>{title}</dt><dd>{description}</dd></div>
+      <div class="grid-3">
+        {expertise.map(({ tag, title, description }) => (
+          <article class="card card-body">
+            <p class="anno">// {tag}</p>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
         ))}
-      </dl>
-      <div class="toolbox" id="stack">
-        <h3 class="eyebrow">Tools I use</h3>
-        <ul class="chips" role="list">{stack.map((tool) => <li>{tool}</li>)}</ul>
       </div>
     </div>
   </section>
 
-  <section class="home-contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-panel shell">
-      <div>
-        <h2 id="contact-title">Let&rsquo;s talk.</h2>
-        <p>Working on identity, backend infrastructure, or open-source tooling? I&rsquo;d like to hear what you&rsquo;re building.</p>
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <span id="open-source" class="legacy-anchor"></span>
+    <div class="shell">
+      <p class="sec-hdr"><span aria-hidden="true">## </span>selected_work</p>
+      <h2 id="projects-title" class="visually-hidden">Selected work</h2>
+      {featuredProject ? (
+        <article class="card feature" aria-labelledby="feature-title">
+          <div class="feature-copy">
+            <p class="anno">// open_source &middot; observability</p>
+            <h3 id="feature-title">{featuredProject.data.cardTitle.replace('X-Ray', 'X\u2011Ray')}</h3>
+            <p class="feature-summary">Lambda reports the total duration, not which call was slow. I built a Dart SDK that shows the handler and its downstream calls in one trace.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href={`/projects/${featuredProject.id}/`}>read case_study <Icon name="arrow-right" /></a>
+              <a class="btn" href="https://pub.dev/packages/aws_xray_sdk" target="_blank" rel="noopener noreferrer">pub.dev <Icon name="arrow-up-right" /></a>
+            </div>
+            <div class="feature-decision">
+              <p class="anno">// design_decision</p>
+              <p><strong>Extend Lambda’s trace instead of starting another one.</strong> The SDK reads the trace ID from each Runtime API response and attaches the handler’s work to the segment Lambda already created.</p>
+            </div>
+          </div>
+          <div class="feature-visual">
+            <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-name">xray get-trace</span></div>
+            <TraceWaterfall />
+          </div>
+        </article>
+      ) : null}
+    </div>
+  </section>
+
+  <section class="section" id="writing" aria-labelledby="writing-title">
+    <div class="shell">
+      <p class="sec-hdr"><span aria-hidden="true">## </span>writing --latest</p>
+      <div class="sec-head">
+        <h2 id="writing-title">Engineering notes</h2>
+        <p>Practical notes on backend systems, AWS, and identity infrastructure.</p>
       </div>
-      <div class="contact-links">
-        <a class="contact-email" href="mailto:mohamed@mabdelsamei.com?subject=Let's%20talk">mohamed@mabdelsamei.com <span aria-hidden="true">&nearr;</span></a>
-        <div class="actions">
-          <a href="https://github.com/mohamed-abdelsamei" target="_blank" rel="me noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
-          <a href="https://www.linkedin.com/in/mohamed-abdelsamei/" target="_blank" rel="me noopener noreferrer">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+      {posts.length > 0 && <div class="writing-grid">{posts.slice(0, 4).map((post) => <WritingCard post={post} />)}</div>}
+      <div class="actions section-links">
+        <a class="text-link" href="/blog/">view all articles <Icon name="arrow-right" size={14} /></a>
+        <a class="quiet-link" href="/projects/">project archive <Icon name="arrow-right" size={14} /></a>
+        <a class="quiet-link" href="/blog/rss.xml">rss <Icon name="rss" size={14} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <div class="shell">
+      <p class="sec-hdr"><span aria-hidden="true">## </span>stack --list</p>
+      <h2 id="stack-title" class="visually-hidden">Tools I use</h2>
+      <ul class="chips stack-row" role="list">{stack.map((tool) => <li>{tool}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="shell">
+      <p class="sec-hdr"><span aria-hidden="true">## </span>ping mohamed</p>
+      <div class="contact">
+        <div>
+          <h2 id="contact-title">Let&rsquo;s talk.</h2>
+          <p>Working on identity, backend infrastructure, or open-source tooling? I&rsquo;d like to hear what you&rsquo;re building.</p>
+        </div>
+        <div>
+          <a class="contact-email" href="mailto:mohamed@mabdelsamei.com?subject=Let's%20talk"><Icon name="mail" size={20} />mohamed@mabdelsamei.com</a>
+          <div class="actions">
+            <a class="btn" href="https://github.com/mohamed-abdelsamei" target="_blank" rel="me noopener noreferrer"><Icon name="github" /> open github</a>
+            <a class="btn" href="https://www.linkedin.com/in/mohamed-abdelsamei/" target="_blank" rel="me noopener noreferrer"><Icon name="linkedin" /> open linkedin</a>
+          </div>
         </div>
       </div>
     </div>

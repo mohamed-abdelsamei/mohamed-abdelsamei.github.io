@@ -3,8 +3,11 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/global.css';
 import { AUTHOR, PERSON_DESCRIPTION } from '../lib/site';
+import Icon from '../components/Icon.astro';
 
 export interface Props {
   title: string;
@@ -151,16 +154,8 @@ const blogPostingSchema =
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon_32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/favicon_180.png" />
-    <meta name="theme-color" content="#fcfbf8" />
+    <meta name="theme-color" content="#0b0d0c" />
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abdelsamei" href="/blog/rss.xml" />
-    <script is:inline>
-      // Apply the saved preference before the first paint.
-      try {
-        if (localStorage.getItem('ma-theme') === 'dark') {
-          document.documentElement.dataset.theme = 'dark';
-        }
-      } catch { /* storage unavailable */ }
-    </script>
     {/* Cookieless pageview analytics. Double-gated: PROD keeps it out of `astro dev`,
         data-domains keeps a local `dist/` preview from polluting real stats. */}
     {import.meta.env.PROD && (
@@ -179,16 +174,13 @@ const blogPostingSchema =
     <header class="site-header">
       <nav class="nav shell" aria-label="Site">
         <a href="/" class="logo" aria-label={`${AUTHOR} home`}>
-          <span class="logo-mark" aria-hidden="true">MA</span>
+          <span aria-hidden="true">ma<span class="logo-cursor">_</span></span>
         </a>
         <div class="nav-links">
-          <a href="/projects/" aria-current={Astro.url.pathname === '/projects/' ? 'page' : Astro.url.pathname.startsWith('/projects/') ? 'location' : undefined}>Work</a>
-          <a href="/blog/" aria-current={Astro.url.pathname === '/blog/' ? 'page' : Astro.url.pathname.startsWith('/blog/') ? 'location' : undefined}>Writing</a>
-          <a href="/#work">About</a>
-          <a href="/#contact">Contact</a>
-          <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark theme" hidden>
-            <span class="theme-icon" aria-hidden="true"></span>
-          </button>
+          <a href="/projects/" aria-current={Astro.url.pathname === '/projects/' ? 'page' : Astro.url.pathname.startsWith('/projects/') ? 'location' : undefined}>work</a>
+          <a href="/blog/" aria-current={Astro.url.pathname === '/blog/' ? 'page' : Astro.url.pathname.startsWith('/blog/') ? 'location' : undefined}>writing</a>
+          <a href="/#work">about</a>
+          <a href="/#contact">contact</a>
         </div>
       </nav>
     </header>
@@ -200,33 +192,17 @@ const blogPostingSchema =
     <footer class="site-footer">
       <div class="shell footer-inner">
         <div>
-          <p>&copy; 2026 {AUTHOR}</p>
+          <p>&copy; 2026 {AUTHOR.toLowerCase()}</p>
           <p class="footer-note">Cookieless analytics, no personal data retained</p>
         </div>
-        <a href="/blog/rss.xml" class="quiet-link">RSS feed <span aria-hidden="true">&nearr;</span></a>
+        <ul class="social" role="list">
+          <li><a href="https://github.com/mohamed-abdelsamei" target="_blank" rel="me noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a></li>
+          <li><a href="https://www.linkedin.com/in/mohamed-abdelsamei/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a></li>
+          <li><a href="/blog/rss.xml" aria-label="RSS feed"><Icon name="rss" /></a></li>
+        </ul>
       </div>
     </footer>
 
-    <script is:inline>
-      const btn = document.getElementById('theme-btn');
-      const root = document.documentElement;
-      const syncTheme = () => {
-        const dark = root.dataset.theme === 'dark';
-        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-        const pageColor = getComputedStyle(root).getPropertyValue('--bg').trim();
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', pageColor);
-      };
-
-      btn.addEventListener('click', () => {
-        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try { localStorage.setItem('ma-theme', next); } catch { /* storage unavailable */ }
-        syncTheme();
-      });
-      syncTheme();
-      btn.hidden = false;
-
-    </script>
 
     <slot name="scripts" />
   </body>

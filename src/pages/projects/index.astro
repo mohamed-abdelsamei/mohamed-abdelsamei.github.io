@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import Icon from '../../components/Icon.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const title = 'Projects: Open Source & Engineering Case Studies — Mohamed Abdelsamei';
@@ -32,18 +33,19 @@ const structuredData = [
 ---
 <Layout title={title} description={description} structuredData={structuredData}>
   <header class="page-intro shell">
+    <p class="prompt"><span aria-hidden="true">$ </span>ls ~/projects</p>
     <h1>Projects</h1>
-    <div>
+    <div class="page-intro-row">
       <p>Open-source tools and the engineering decisions behind them.</p>
-      <a href="https://github.com/mohamed-abdelsamei" class="btn" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">&nearr;</span></a>
+      <a href="https://github.com/mohamed-abdelsamei" class="btn" target="_blank" rel="noopener noreferrer"><Icon name="github" /> github profile</a>
     </div>
   </header>
-  <section class="archive shell" aria-labelledby="projects-title">
-    <div class="section-heading">
-      <h2 id="projects-title">Case studies</h2>
+  <section class="archive" aria-labelledby="projects-title">
+    <div class="shell">
+      <h2 id="projects-title" class="sec-hdr"><span aria-hidden="true">## </span>case_studies ({projects.length})</h2>
+      {projects.length > 0
+        ? <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+        : <p>No projects yet.</p>}
     </div>
-    {projects.length > 0
-      ? <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
-      : <p>No projects yet.</p>}
   </section>
 </Layout>

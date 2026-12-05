@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BlogLayout from '../../layouts/BlogLayout.astro';
+import Icon from '../../components/Icon.astro';
 
 import { AUTHOR } from '../../lib/site';
 const WORDS_PER_MINUTE = 200;
@@ -51,10 +52,11 @@ const breadcrumbs = {
   markdownPath={`/blog/${post.id}.md`}
   structuredData={[breadcrumbs]}
 >
+  <div class="reading-progress" aria-hidden="true"></div>
   <header class="post-header">
     <div class="shell">
       <div class="post-heading">
-        <a href="/blog/" class="text-link"><span aria-hidden="true">&larr;</span> All articles</a>
+        <a href="/blog/" class="quiet-link"><Icon name="arrow-left" size={14} /> cd ~/blog</a>
         {post.data.tags.length > 0 && (
           <ul class="chips" role="list" aria-label="Topics">
             {post.data.tags.map((tag) => <li>{tag}</li>)}
@@ -62,10 +64,10 @@ const breadcrumbs = {
         )}
         <h1>{post.data.title}</h1>
         <p class="post-deck">{post.data.description}</p>
-        <div class="post-meta">
-          <span class="studio-label">{AUTHOR}</span>
-          <time datetime={post.data.pubDate.toISOString()}>{pubDateLabel}</time>
-          <span>{readMinutes} min read</span>
+        <div class="meta post-meta">
+          <span><Icon name="user" size={14} />{AUTHOR.toLowerCase()}</span>{' '}
+          <time datetime={post.data.pubDate.toISOString()}><Icon name="calendar" size={14} />{pubDateLabel}</time>{' '}
+          <span><Icon name="clock" size={14} />{readMinutes} min read</span>
         </div>
       </div>
       {post.data.heroImage && (
@@ -86,7 +88,7 @@ const breadcrumbs = {
           </nav>
         </details>
         <nav class="post-contents" aria-labelledby="contents-title">
-          <h2 class="eyebrow" id="contents-title">In this article</h2>
+          <h2 class="sec-hdr" id="contents-title"><span aria-hidden="true">## </span>contents</h2>
           <ol>
             {contents.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
           </ol>
@@ -94,25 +96,27 @@ const breadcrumbs = {
       </>
     )}
     <div class="post-column">
-      <article class="prose"><Content /></article>
-      <div class="post-footer-row">
-        <a href="/blog/" class="quiet-link"><span aria-hidden="true">&larr;</span> Back to the blog</a>
-        <button type="button" class="btn post-share">
-          <span class="post-share-label" aria-live="polite">Share article</span> <span aria-hidden="true">&nearr;</span>
-        </button>
+      <div class="paper">
+        <article class="prose"><Content /></article>
+        <div class="post-footer-row">
+          <a href="/blog/" class="paper-link"><Icon name="arrow-left" size={14} /> Back to the blog</a>
+          <button type="button" class="paper-btn post-share">
+            <Icon name="share" size={14} /> <span class="post-share-label" aria-live="polite">Share article</span>
+          </button>
+        </div>
       </div>
 
       {(older || newer) && (
         <nav class="post-nav-grid" aria-label="More articles">
           {older && (
-            <a href={`/blog/${older.id}/`} class="post-nav-card">
-              <span class="eyebrow">&larr; Older article</span>
+            <a href={`/blog/${older.id}/`} class="card post-nav-card">
+              <span class="eyebrow"><Icon name="arrow-left" size={12} /> older</span>
               <strong>{older.data.title}</strong>
             </a>
           )}
           {newer && (
-            <a href={`/blog/${newer.id}/`} class="post-nav-card">
-              <span class="eyebrow">Newer article &rarr;</span>
+            <a href={`/blog/${newer.id}/`} class="card post-nav-card">
+              <span class="eyebrow">newer <Icon name="arrow-right" size={12} /></span>
               <strong>{newer.data.title}</strong>
             </a>
           )}
